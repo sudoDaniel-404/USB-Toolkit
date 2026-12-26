@@ -1,0 +1,51 @@
+[package]
+name = "usbtoolkit"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Portable, USB-run security toolkit for ethical/authorized penetration testing: recon, network diagnostics, web checks, password hygiene, digital forensics, and system security auditing"
+license = "MIT"
+repository = "https://github.com/sudoDaniel-404/USB-Toolkit"
+readme = "README.md"
+
+[[bin]]
+name = "usbtoolkit"
+path = "src/main.rs"
+
+[dependencies]
+# CLI parsing
+clap = { version = "4", features = ["derive"] }
+
+# Serialization for JSON reports
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Regex (pattern matching in logs/headers)
+regex = "1"
+
+# Cryptography: audited crates only, never hand-rolled
+rand = "0.8"
+argon2 = "0.5"
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+
+# TLS / certificate inspection (recon::tls, web::tls)
+rustls = "0.23"
+rustls-pki-types = "1"
+webpki-roots = "0.26"
+x509-parser = "0.16"
+
+# System info (system::processes)
+sysinfo = "0.30"
+
+# Date/time for reports
+chrono = { version = "0.4", features = ["clock"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+strip = true
